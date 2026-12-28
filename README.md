@@ -1,4 +1,24 @@
-# Bauplanvisualisierung
+# Floor plan to house: scroll-driven architecture walkthrough
+
+A blueprint floor plan whose walls grow out of the drawing as you scroll; the camera then walks through seven rooms of a fictional courtyard house and rises to a bird's-eye view at the end. Floor plan and 3D model are built from the same data, and every material is a procedural shader.
+
+**[Live demo](https://seofessionals-3js.github.io/Bauplanvisualisierung/)**
+
+![Bird's-eye view of the finished courtyard house, cut open to show its furnished rooms, with trees and long shadows on a lawn](docs/preview.jpg)
+
+**Tech:** three.js r160 (0.160.1) from jsDelivr, vanilla JavaScript in plain script files, no build step, custom GLSL shaders (ShaderMaterial and onBeforeCompile), WebGL 2
+
+**Highlights**
+- Floor plan and 3D house come from the same numbers in `js/house.js`, so what is in the plan is in the model.
+- No image files: brick, plaster, oak, travertine, zinc, sky and terrain are generated in shaders.
+- Custom scroll sequence with a camera path over keyframes; each room stays a line drawing until the camera arrives, then the materials wipe in.
+- Honours `prefers-reduced-motion` (no smooth scrolling, shorter intro, no UI transitions).
+
+Built with AI-assisted coding (Claude Code). The detailed notes below are in German.
+
+---
+
+## Ausführliche Beschreibung (Deutsch)
 
 Ein Grundriss, der beim Scrollen zum Haus wird. Die Seite zeigt „Haus Eiche“, ein eingeschossiges Hofhaus mit 355 m², als Rundgang für ein Architekturbüro.
 
